@@ -41,7 +41,7 @@ export function setSessionExpiredHandler(
     sessionExpiredHandler = handler;
 }
 
-// While developing, print each server answer in the Expo terminal.
+// While developing, print each server answer in the Expo terminals.
 // Only the endpoint and the code are printed, never the request body,
 // so passwords, tokens and the key never appear in the logs.
 function logResult(endpoint: string, code: string, description: string) {

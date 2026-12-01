@@ -52,7 +52,7 @@ registerTranslation('fr', datePickerFr);
 const PAGE_SIZE = 20;
 
 // Response codes that mean "nothing found" rather than "something broke".
-// If a period with no transactions shows an error, look in the Expo terminal
+// If a period with no transactions shows an error, look in the Expo terminals
 // for a line like "[API] searchtransactionlist -> 71 ..." and add that code
 // here as a string.
 const NO_RECORD_CODES: string[] = ['71'];

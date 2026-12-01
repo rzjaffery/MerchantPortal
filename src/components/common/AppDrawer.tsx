@@ -109,14 +109,15 @@ const menuItems = [
     //         web: 'group_add',
     //     },
     // },
-    // {
-    //     label: 'Terminal ID Configuration',
-    //     icon: {
-    //         ios: 'desktopcomputer',
-    //         android: 'point_of_sale',
-    //         web: 'point_of_sale',
-    //     },
-    // },
+    {
+        label: 'TID Configuration',
+        route: 'terminals',
+        icon: {
+            ios: 'desktopcomputer',
+            android: 'point_of_sale',
+            web: 'point_of_sale',
+        },
+    },
     {
         label: 'Dynamic QR',
         route: '/dynamic-qr',

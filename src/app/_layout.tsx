@@ -103,6 +103,7 @@ function AppNavigator() {
                         <Stack.Screen name="dynamic-qr" options={tabScreenOptions} />
                         <Stack.Screen name="qr-payment-log" options={tabScreenOptions} />
                         <Stack.Screen name="transactions" options={tabScreenOptions} />
+                        <Stack.Screen name="terminals" options={tabScreenOptions} />
                         <Stack.Screen name="reset-pin" />
                         <Stack.Screen name="update-pin" />
                         <Stack.Screen name="reset-password" />

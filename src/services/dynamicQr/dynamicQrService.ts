@@ -86,7 +86,7 @@ export async function getTerminalList(
         if (__DEV__) {
             // Helps find the right field name while developing.
             console.log(
-                '[DynamicQR] terminal list fields:',
+                '[DynamicQR] terminals list fields:',
                 Object.keys(response).filter(
                     (key) => response[key] !== null
                 )

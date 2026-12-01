@@ -3,13 +3,13 @@ import type { ApiResponse } from '@/services/api/apiClient';
 
 export type QrCurrency = 'USD' | 'CDF';
 
-// One terminal in the shape the screen uses.
+// One terminals in the shape the screen uses.
 export interface Terminal {
     id: string;
     description: string;
 }
 
-// The terminal list answer from the server.
+// The terminals list answer from the server.
 // The field holding the list has not been confirmed yet, so the
 // service checks the likely names (see dynamicQrService.ts).
 export interface TerminalListApiResponse extends ApiResponse {

@@ -72,7 +72,7 @@ function parseAmount(text: string): number | null {
     return Number(normalized);
 }
 
-// The terminal as shown in the list, e.g. "21 - Sharyar Terminal".
+// The terminals as shown in the list, e.g. "21 - Sharyar Terminal".
 function terminalLabel(terminal: Terminal): string {
     return terminal.description
         ? `${terminal.id} - ${terminal.description}`
@@ -277,7 +277,7 @@ export default function DynamicQrScreen() {
         }
     }
 
-    // Clears the payment fields for the next QR. Keeps the terminal.
+    // Clears the payment fields for the next QR. Keeps the terminals.
     function startNewQr() {
         setQrContent('');
         setMobile('');
@@ -437,7 +437,7 @@ export default function DynamicQrScreen() {
                                 )}
                             </AppCard>
 
-                            {/* The rest appears once a terminal is chosen. */}
+                            {/* The rest appears once a terminals is chosen. */}
                             {terminal ? (
                                 <>
                                     {/* Merchant card: information only */}
