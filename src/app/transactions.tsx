@@ -97,7 +97,7 @@ export default function TransactionsScreen() {
     // The filters are sent to the server.
     const [status, setStatus] = useState<TransactionStatusFilter>('ALL');
     // 'custom' means the user picked their own dates in the calendar.
-    const [period, setPeriod] = useState<PeriodKey | 'custom'>('last7Days');
+    const [period, setPeriod] = useState<PeriodKey | 'custom'>('today');
     const [customRange, setCustomRange] = useState<{
         from: Date;
         to: Date;
