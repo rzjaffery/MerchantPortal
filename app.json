@@ -4,7 +4,7 @@
     "slug": "MerchantPortal",
     "version": "1.0.0",
     "orientation": "portrait",
-    "icon": "./assets/images/illico_cash.png",
+    "icon": "./assets/images/app-icon.png",
     "scheme": "merchantportal",
     "userInterfaceStyle": "automatic",
     "backgroundColor": "#F3F4F6",
@@ -49,7 +49,8 @@
       ],
       "expo-secure-store",
       "expo-status-bar",
-      "expo-web-browser"
+      "expo-web-browser",
+      "expo-image"
     ],
     "experiments": {
       "typedRoutes": true,
