@@ -30,6 +30,7 @@ import { Montserrat_700Bold } from '@expo-google-fonts/montserrat/700Bold';
 
 import BottomNavBar, { BOTTOM_BAR_ROUTES } from '@/components/common/BottomNavBar';
 import { AuthProvider, useAuth } from '@/context/AuthContext';
+import { MerchantTreeProvider } from '@/context/MerchantTreeContext';
 import type { AppColors } from '@/theme/colors';
 
 void SplashScreen.preventAutoHideAsync();
@@ -100,6 +101,7 @@ function AppNavigator() {
                         <Stack.Screen name="dashboard" options={tabScreenOptions} />
                         <Stack.Screen name="profile" options={tabScreenOptions} />
                         <Stack.Screen name="merchant" options={tabScreenOptions} />
+                        <Stack.Screen name="sub-merchant/[id]" />
                         <Stack.Screen name="dynamic-qr" options={tabScreenOptions} />
                         <Stack.Screen name="qr-payment-log" options={tabScreenOptions} />
                         <Stack.Screen name="transactions" options={tabScreenOptions} />
@@ -165,6 +167,8 @@ export default function RootLayout() {
             <ThemeGate>
                 <LanguageProvider>
                     <AuthProvider>
+                        {/* The branch / shop / till tree, cleared at logout */}
+                        <MerchantTreeProvider>
                         <DrawerProvider>
                             {/* Paper is inside the other providers, so popups
                                 (Modal, Dialog) can use useAuth, useLanguage... */}
@@ -172,6 +176,7 @@ export default function RootLayout() {
                                 <AppNavigator />
                             </ThemedPaperProvider>
                         </DrawerProvider>
+                        </MerchantTreeProvider>
                     </AuthProvider>
                 </LanguageProvider>
             </ThemeGate>
