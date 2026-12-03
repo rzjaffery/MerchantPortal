@@ -95,18 +95,25 @@ function typeFromListName(listName: string): string {
     return '';
 }
 
-// Merchant (1) -> Branch (2) -> Shop (3) -> Till (4): a child must be further
-// down than its parent, so a parent can never appear as a child.
-// Unknown types are allowed.
-function isBelow(childType: string, parentType: string): boolean {
-    const child = Number(childType);
-    const parent = Number(parentType);
+// Which parent types each type may have:
+//   Branch (2) only under a Merchant (1)
+//   Shop (3)   only under a Branch (2)
+//   Till (4)   under a Merchant, a Branch or a Shop (each can have its own tills)
+// Unknown types are allowed anywhere.
+const ALLOWED_PARENT_TYPES: Record<string, string[]> = {
+    '2': ['1'],
+    '3': ['2'],
+    '4': ['1', '2', '3'],
+};
 
-    if (!childType || !parentType || !Number.isFinite(child) || !Number.isFinite(parent)) {
+function isAllowedParent(childType: string, parentType: string): boolean {
+    const allowed = ALLOWED_PARENT_TYPES[childType];
+
+    if (!allowed || !parentType) {
         return true;
     }
 
-    return child > parent;
+    return allowed.includes(parentType);
 }
 
 // Collects nodes from any shape of server data and links them together.
@@ -115,6 +122,47 @@ class TreeBuilder {
 
     // List names whose field names were already printed (development only).
     private loggedLists = new Set<string>();
+
+    // IDs whose type disagreement was already printed (development only).
+    private loggedConflicts = new Set<string>();
+
+    // For each ID: the parentid the server sent, and every item it was found inside.
+    private serverParents: Record<string, string> = {};
+    private foundUnder: Record<string, string[]> = {};
+
+    // Picks the parent that follows the hierarchy rules:
+    // the server's parentid if it is allowed, otherwise the deepest allowed
+    // item it was found inside (a shop's tills belong to the shop, not the merchant).
+    private chooseParent(node: MerchantNode): string {
+        const isAllowed = (parentId: string) => {
+            const parent = this.nodes[parentId];
+            return Boolean(parent) && isAllowedParent(node.type, parent.type);
+        };
+
+        const serverParent = this.serverParents[node.id];
+        if (serverParent && isAllowed(serverParent)) {
+            return serverParent;
+        }
+
+        const candidates = (this.foundUnder[node.id] ?? []).filter(isAllowed);
+        candidates.sort(
+            (a, b) => (Number(this.nodes[b].type) || 0) - (Number(this.nodes[a].type) || 0)
+        );
+
+        if (candidates.length > 0) {
+            return candidates[0];
+        }
+
+        if (__DEV__ && (serverParent || this.foundUnder[node.id]?.length)) {
+            console.warn(
+                `[MerchantTree] Server data issue: ${node.id} ("${node.name}", type ${node.type}) ` +
+                `has no allowed parent (a shop must be under a branch). It is not shown.`
+            );
+        }
+
+        // Kept only so the "Parent" row can show it; not used for linking.
+        return serverParent ?? '';
+    }
 
     // Adds one item, then every list of items inside it (at any depth).
     add(raw: Raw, parentId: string, listName = ''): void {
@@ -140,19 +188,39 @@ class TreeBuilder {
             childIds: [],
         };
 
+        // The type: the ID prefix (tills..., brnch..., merch...) is trusted first,
+        // because the server sometimes sends a till again as a branch (type 2).
+        // That is a data problem on the server; it is printed so it can be reported.
+        const idType = typeFromId(id);
+        const serverType = pick(raw, TYPE_KEYS);
+
+        if (__DEV__ && idType && serverType && serverType !== idType && !this.loggedConflicts.has(id)) {
+            this.loggedConflicts.add(id);
+            console.warn(
+                `[MerchantTree] Server data issue: ${id} ("${pick(raw, NAME_KEYS)}") is sent as type ` +
+                `${serverType} in "${listName || 'root'}", but its ID is type ${idType}. Shown as type ${idType}.`
+            );
+        }
+
         // Keep what is already known; fill in what is missing.
         node.name ||= pick(raw, NAME_KEYS);
-        node.type ||= pick(raw, TYPE_KEYS) || typeFromId(id) || typeFromListName(listName);
+        node.type = idType || node.type || serverType || typeFromListName(listName);
         node.status ||= pick(raw, STATUS_KEYS);
         node.address ||= pick(raw, ADDRESS_KEYS);
         node.mobileNumber ||= pick(raw, MOBILE_KEYS);
 
-        // The server's own parentid wins over where the item was found.
+        // Remember every parent this item was found under. The best one is
+        // chosen in build(), once everything is known. The server's own
+        // parentid is remembered separately because it is trusted first.
         const serverParent = pick(raw, PARENT_KEYS);
         if (serverParent && serverParent !== id) {
-            node.parentId = serverParent;
-        } else if (!node.parentId && parentId !== id) {
-            node.parentId = parentId;
+            this.serverParents[id] = serverParent;
+        }
+        if (parentId && parentId !== id) {
+            const seen = (this.foundUnder[id] ??= []);
+            if (!seen.includes(parentId)) {
+                seen.push(parentId);
+            }
         }
 
         this.nodes[id] = node;
@@ -172,19 +240,22 @@ class TreeBuilder {
 
     // Links children to parents and keeps only what is under rootId.
     build(rootId: string, isPartial: boolean): MerchantTree {
+        const linkable = new Set<string>();
+
         for (const node of Object.values(this.nodes)) {
             node.childIds = [];
+            node.parentId = this.chooseParent(node);
+
+            const parent = this.nodes[node.parentId];
+            if (parent && isAllowedParent(node.type, parent.type)) {
+                linkable.add(node.id);
+            }
         }
 
         for (const node of Object.values(this.nodes)) {
             const parent = this.nodes[node.parentId];
 
-            if (
-                parent &&
-                node.id !== rootId &&
-                isBelow(node.type, parent.type) &&
-                !parent.childIds.includes(node.id)
-            ) {
+            if (parent && linkable.has(node.id) && node.id !== rootId && !parent.childIds.includes(node.id)) {
                 parent.childIds.push(node.id);
             }
         }
@@ -206,7 +277,21 @@ class TreeBuilder {
             queue.push(...node.childIds);
         }
 
-        return { rootId, nodes: visible, isPartial };
+        // The user's own parent: only its ID, name and type, so a branch or
+        // shop user can see who their merchant / branch is. Nothing else.
+        const root = this.nodes[rootId];
+        const parentId = root?.parentId ?? '';
+        const parent = parentId ? this.nodes[parentId] : undefined;
+
+        const rootParent = parentId
+            ? {
+                id: parentId,
+                name: parent?.name ?? '',
+                type: parent?.type || typeFromId(parentId) || (root?.type === '2' ? '1' : root?.type === '3' ? '2' : ''),
+            }
+            : null;
+
+        return { rootId, nodes: visible, isPartial, rootParent };
     }
 }
 

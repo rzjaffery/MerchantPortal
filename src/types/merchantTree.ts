@@ -25,4 +25,15 @@ export interface MerchantTree {
     nodes: Record<string, MerchantNode>;
     // True when one of the two server calls failed, so some items may be missing.
     isPartial: boolean;
+    // The logged-in user's own parent (for a branch or shop user), shown as a
+    // name only. It is not part of "nodes", so it can never be opened.
+    rootParent: MerchantParentInfo | null;
+}
+
+// Just enough to show "Parent Merchant: sharyar". Empty name = not known yet.
+export interface MerchantParentInfo {
+    id: string;
+    name: string;
+    // "1" merchant, "2" branch. Empty when unknown.
+    type: string;
 }

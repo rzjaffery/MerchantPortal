@@ -8,6 +8,8 @@ export interface MerchantProfileApiResponse extends ApiResponse {
     merchantcode: string | null;
     merchantname: string | null;
     merchanttype: string | null;
+    // The branch's / shop's parent. Not always sent.
+    parentid?: string | null;
     businessname: string | null;
     firstname: string | null;
     lastname: string | null;
@@ -27,6 +29,8 @@ export interface MerchantProfile {
     merchantId: string;
     merchantCode: string;
     merchantType: string;
+    // Empty when the server didn't send it.
+    parentId: string;
     fullName: string;
     merchantName: string;
     businessName: string;

@@ -100,6 +100,52 @@ export default function MerchantNodeView({ nodeId }: MerchantNodeViewProps) {
         ensureLoaded();
     }, [ensureLoaded]);
 
+    /* ---------- Parent (shown for branches and shops only) ---------- */
+
+    const nodeTypeForParent = node?.type || profile?.merchantType || '';
+    const showsParent = nodeTypeForParent === '2' || nodeTypeForParent === '3';
+    const rootParent = tree?.rootParent ?? null;
+    const isOwnLevel = tree?.rootId === nodeId;
+
+    // Where the parent ID comes from: the tree, or (for the user's own level)
+    // the parent the server sent, or the profile.
+    const parentId =
+        node?.parentId || (isOwnLevel ? rootParent?.id ?? '' : '') || profile?.parentId || '';
+    const parentInTree = parentId ? tree?.nodes[parentId] ?? null : null;
+    const parentFromServer = rootParent && rootParent.id === parentId ? rootParent : null;
+
+    const knownParentName = parentInTree?.name || parentFromServer?.name || '';
+    const knownParentType = parentInTree?.type || parentFromServer?.type || '';
+
+    // Only when the name isn't known: ask the profile for the parent's name.
+    const [fetchedParent, setFetchedParent] = useState<{ id: string; name: string; type: string } | null>(null);
+
+    useEffect(() => {
+        if (!showsParent || !parentId || knownParentName || fetchedParent?.id === parentId) {
+            return;
+        }
+
+        let isActive = true;
+
+        getMerchantProfile(parentId)
+            .then((parentProfile) => {
+                if (isActive) {
+                    setFetchedParent({
+                        id: parentId,
+                        name: parentProfile.businessName || parentProfile.merchantName,
+                        type: parentProfile.merchantType,
+                    });
+                }
+            })
+            .catch(() => {
+                // Not critical: the row then shows the parent's ID.
+            });
+
+        return () => {
+            isActive = false;
+        };
+    }, [showsParent, parentId, knownParentName, fetchedParent?.id]);
+
     const loadProfile = useCallback(async () => {
         if (!nodeId || isTill) {
             return;
@@ -207,9 +253,29 @@ export default function MerchantNodeView({ nodeId }: MerchantNodeViewProps) {
         }))
         .filter((group) => group.items.length > 0);
 
+    // The parent's name (or its ID while the name isn't known).
+    const fetchedForThis = fetchedParent?.id === parentId ? fetchedParent : null;
+    const parentName = knownParentName || fetchedForThis?.name || '';
+    const parentType =
+        knownParentType ||
+        fetchedForThis?.type ||
+        (nodeType === '2' ? '1' : nodeType === '3' ? '2' : '');
+    const parentLabel =
+        parentType === '1'
+            ? t('parentMerchant')
+            : parentType === '2'
+                ? t('parentBranch')
+                : t('parentLabel');
+
     // Rows with no value are left out.
     const infoRows = [
         { key: 'type', icon: icons.store, label: t('merchantType'), value: typeLabel(nodeType) },
+        {
+            key: 'parent',
+            icon: parentType === '2' ? icons.branch : icons.merchant,
+            label: parentLabel,
+            value: showsParent ? parentName || parentId : '',
+        },
         { key: 'business', icon: icons.store, label: t('businessName'), value: profile?.businessName || node.name },
         { key: 'id', icon: icons.badge, label: t('merchantId'), value: node.id },
         { key: 'email', icon: icons.mail, label: t('email'), value: profile?.email ?? '' },
@@ -263,7 +329,7 @@ export default function MerchantNodeView({ nodeId }: MerchantNodeViewProps) {
                     </View>
                 ) : profileError && !profile ? (
                     <View style={styles.balanceLoading}>
-                        <Text style={styles.errorText}>{t('profileLoadFailed')}</Text>
+                        <Text style={styles.errorText}>{t('balanceLoadFailed')}</Text>
                         <AppButton
                             title={t('tryAgain')}
                             variant="outline"

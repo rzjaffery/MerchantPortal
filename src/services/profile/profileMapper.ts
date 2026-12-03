@@ -35,6 +35,7 @@ export function mapMerchantProfile(
         merchantId: clean(response.merchantid),
         merchantCode: clean(response.merchantcode),
         merchantType: clean(response.merchanttype),
+        parentId: clean(response.parentid),
         fullName,
         merchantName: clean(response.merchantname),
         businessName: clean(response.businessname),
