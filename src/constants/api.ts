@@ -2,7 +2,7 @@
 
 // The server address. If it changes, change it here only.
 export const API_BASE_URL =
-    'http://192.168.100.115:8010/RAWMiddlewareServiceGateway/webresources/merchant/portal';
+    'http://192.168.100.115:8010/RAWMiddlewareServiceGateway/webresources/merchant/portal'; //InHouse URL
 
 // The fixed key the server expects on every request. Set in .env.local.
 export const API_ENCRYPT_KEY = process.env.EXPO_PUBLIC_API_ENCRYPT_KEY ?? '';
