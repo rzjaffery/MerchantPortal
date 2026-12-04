@@ -1,4 +1,12 @@
 // src/app/update-password.tsx
+//
+// RESET PASSWORD, STEP 2 (route "/update-password").
+//
+// The user types the OTP (dummy for now), the new password and the password again.
+// changePassword() calls "changepassword". The server then ends EVERY session
+// of this account, so after the success dialog the app signs out and goes to
+// /login, where the user logs in with the new password.
+
 import { useState } from 'react';
 
 import {

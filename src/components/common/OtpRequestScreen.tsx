@@ -1,4 +1,14 @@
 // src/components/common/OtpRequestScreen.tsx
+//
+// SHARED "SEND OTP" SCREEN: step 1 of Reset PIN (app/reset-pin.tsx) and
+// Reset Password (app/reset-password.tsx).
+//
+// It loads the merchant's registered mobile number from the profile
+// (getMerchantProfile), shows only its last 4 digits, and has a Send OTP button.
+// The parent screen decides what happens:
+//   send(mobile)   sends the OTP (real or dummy)
+//   onSent(mobile) opens step 2 (/update-pin or /update-password)
+
 import { useEffect, useState } from 'react';
 
 import {

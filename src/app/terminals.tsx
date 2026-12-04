@@ -1,6 +1,18 @@
 // src/app/terminals.tsx
-// Terminal ID Configuration: list terminals, add one, edit its description, enable / disable it.
-// Mobile version of the website's "Terminal ID Configuration" page.
+//
+// TERMINAL ID CONFIGURATION SCREEN (route "/terminals"). Mobile version of the
+// website's "Terminal ID Configuration" page. Opened from the drawer menu.
+//
+//   - Lists the merchant's terminals: ID, description, Enabled / Disabled, creation date.
+//   - Search box and All / Enabled / Disabled chips filter on the phone.
+//   - "Add Terminal" opens the form popup (components/terminals/TerminalFormModal.tsx).
+//   - Each row has Edit (change the description) and Disable / Enable (asks to confirm).
+//   - There is no delete on the server: Disable is how a terminal is removed from use.
+//
+// Server (services/terminals/terminalService.ts):
+//   getterminallist, addterminal, updateterminal.
+//   The user's username / token / merchant ID come from useAuth(), like Transactions.
+
 import { useCallback, useEffect, useMemo, useState } from 'react';
 
 import {

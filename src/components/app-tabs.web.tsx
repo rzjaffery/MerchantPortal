@@ -1,3 +1,9 @@
+// src/components/app-tabs.web.tsx
+//
+// NOT USED ANYWHERE in the app. Left over from the Expo starter template
+// (create-expo-app). Nothing imports it, so it can be deleted (see README.md,
+// "Unused files").
+
 import {
   Tabs,
   TabList,

@@ -1,4 +1,21 @@
 // src/services/api/apiClient.ts
+//
+// THE ONE PLACE THAT TALKS TO THE SERVER. Every service calls postToMerchantApi().
+//
+// postToMerchantApi('endpoint', body):
+//   - POSTs the body as JSON to API_BASE_URL/endpoint (constants/api.ts).
+//     It does NOT add the encryptkey: each service puts it in its body.
+//   - Gives up after 20 seconds.
+//   - The server always answers HTTP 200 with "respcode" inside:
+//       '00' or '1000'  success: the answer is returned
+//       '1006'          session no longer valid: AuthContext signs the user out
+//       anything else   an ApiError is thrown, with the server's message (respcodedesc)
+//                       and the code, so screens can show or check it
+//   - No network / timeout / bad answer also throw an ApiError
+//     (codes NETWORK, HTTP_<status>, INVALID_JSON).
+//   - In development, each request and answer is printed in the Expo terminal
+//     ("[API] endpoint -> code"); passwords, tokens, keys, PINs and OTPs are hidden.
+
 import { API_BASE_URL } from '@/constants/api';
 
 // Every answer from the server has these two fields.

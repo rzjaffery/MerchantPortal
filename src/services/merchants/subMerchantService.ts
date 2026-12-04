@@ -1,4 +1,11 @@
 // src/services/merchants/subMerchantService.ts
+//
+// OLD branches / shops / tills loader ("getmerchantlist", two levels, flat list).
+//
+// NOT USED ANYWHERE now. Replaced by services/merchants/merchantTreeService.ts,
+// which builds the full tree from getmerchantlist AND getmerchantdetail.
+// Can be deleted together with types/subMerchant.ts.
+
 import { API_ENCRYPT_KEY } from '@/constants/api';
 
 import { ApiError, postToMerchantApi } from '@/services/api/apiClient';

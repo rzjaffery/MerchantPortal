@@ -1,8 +1,18 @@
 // src/app/merchant.tsx
 //
-// The logged-in user's own level: a merchant, branch, shop or till.
-// Shows what is under it; tapping an item opens src/app/sub-merchant/[id].tsx.
-// Nothing above the user's own level is shown.
+// MERCHANT SCREEN (route "/merchant"). Opened from the drawer ("Merchant Profile").
+//
+// Shows the logged-in user's OWN level of the hierarchy:
+//   Merchant (1) -> Branch (2) -> Shop (3) -> Till (4)
+// A merchant user sees the merchant; a branch user sees their branch; and so on.
+// Below it: the branches / shops / tills directly under it. Tapping one opens
+// src/app/sub-merchant/[id].tsx, one level down. Nothing ABOVE the user's own
+// level can be opened (a branch user only sees their parent merchant's name).
+//
+// All the layout and logic is in components/merchant/MerchantNodeView.tsx,
+// which this screen shares with the sub-merchant screen.
+// Header: burger icon opens the drawer menu.
+
 import { StyleSheet, View } from 'react-native';
 
 import AppHeader from '@/components/common/AppHeader';

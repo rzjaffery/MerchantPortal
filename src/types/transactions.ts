@@ -1,4 +1,8 @@
 // src/types/transactions.ts
+//
+// TRANSACTION TYPES: one "searchtransactionlist" row as the server sends it,
+// the Transaction shape the screen uses, the status filter and one page of results.
+
 import type { ApiResponse } from '@/services/api/apiClient';
 
 // One transaction exactly as the server sends it.

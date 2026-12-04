@@ -1,3 +1,9 @@
+// src/components/animated-icon.tsx
+//
+// NOT USED ANYWHERE in the app. Left over from the Expo starter template
+// (create-expo-app). Nothing imports it, so it can be deleted (see README.md,
+// "Unused files").
+
 import { Image } from 'expo-image';
 import * as SplashScreen from 'expo-splash-screen';
 import { useState } from 'react';

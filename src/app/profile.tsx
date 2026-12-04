@@ -1,4 +1,19 @@
 // src/app/profile.tsx
+//
+// MY PROFILE SCREEN (route "/profile"). Opened from the avatar in the top bar.
+// Shows the logged-in USER (the person), not the business: several users can
+// belong to the same merchant, and each one has their own login.
+//
+//   - Picture, username, last login time and the app version.
+//   - Appearance: System / Light / Dark (saved on the phone by ThemeContext).
+//   - Reset PIN  -> /reset-pin       (hidden for tills, type 4: tills have no PIN)
+//   - Reset Password -> /reset-password
+//   - Log Out (asks to confirm): calls signOut() from AuthContext, which tells
+//     the server ("logout") and clears the phone, then goes to /login.
+//
+// Server: getMerchantProfile() only to read the merchant type (for the PIN rows).
+// Header: back arrow returns to the previous screen.
+
 import {
     ActivityIndicator,
     Pressable,

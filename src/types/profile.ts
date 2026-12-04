@@ -1,4 +1,8 @@
 // src/types/profile.ts
+//
+// PROFILE TYPES: the "getmerchantprofile" answer as the server sends it (only
+// the fields we read), and the MerchantProfile shape the screens use.
+
 import type { ApiResponse } from '@/services/api/apiClient';
 
 // The profile answer exactly as the server sends it.

@@ -1,3 +1,10 @@
+// src/components/terminals/TerminalCard.tsx
+//
+// CARD for one terminal (React Native Paper version).
+//
+// NOT USED ANYWHERE now: app/terminals.tsx draws its own rows in the app's
+// style. Can be deleted.
+
 import React, { memo } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { Button, Card, Text, useTheme } from 'react-native-paper';

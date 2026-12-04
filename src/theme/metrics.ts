@@ -1,3 +1,8 @@
+// src/theme/metrics.ts
+//
+// SIZES used everywhere: spacing (gaps and padding, 4-point scale), radius
+// (rounded corners), dimensions (button / input heights) and elevation (card shadow).
+// Use these instead of typing numbers, so every screen stays consistent.
 
 /**
  * Merchant Portal Design System

@@ -1,4 +1,10 @@
 // src/components/dashboard/BranchChartCard.tsx
+//
+// BAR CHART of amounts per branch, in USD and CDF.
+//
+// NOT USED ANYWHERE now (it was planned for the dashboard). Can be deleted or
+// used later.
+
 import { useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 

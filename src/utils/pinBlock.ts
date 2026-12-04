@@ -1,4 +1,10 @@
 // src/utils/pinBlock.ts
+//
+// ENCRYPTS A PIN exactly like the website does, before it is sent to the
+// server (used by Reset PIN, services/credentials/credentialsService.ts).
+// The PIN is never sent as plain text. The steps are explained below.
+// The key comes from PIN_ENCRYPT_KEY (constants/api.ts, set in .env.local).
+
 import CryptoJS from 'crypto-js';
 
 // Builds the encrypted PIN the server expects, the same way the website does:

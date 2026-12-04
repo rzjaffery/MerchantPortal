@@ -1,4 +1,10 @@
 // src/theme/colors.ts
+//
+// THE APP'S COLOURS, for light and dark mode.
+// Both palettes have the same names (AppColors), so a screen just uses
+// colors.brand.primary, colors.text.secondary, etc. and never needs to know
+// which mode is on. ThemeContext picks the palette.
+// To change a colour everywhere, change it here.
 
 // The shape every colour palette must have.
 // Light and dark use the same names, so screens never need to know which is active.

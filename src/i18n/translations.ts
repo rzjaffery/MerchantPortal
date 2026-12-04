@@ -1,4 +1,11 @@
 // src/i18n/translations.ts
+//
+// EVERY TEXT SHOWN IN THE APP, in English (en) and French (fr).
+//
+// Screens never type text directly; they use t('key') from LanguageContext.
+// To add a text: add the key to "en" AND to "fr" (TypeScript reports an error
+// if "fr" is missing a key). Keys starting with "terminals_" belong to the
+// Terminal ID screen.
 
 export type Language = 'en' | 'fr';
 

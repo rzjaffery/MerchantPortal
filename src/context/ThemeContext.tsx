@@ -1,4 +1,17 @@
 // src/context/ThemeContext.tsx
+//
+// LIGHT / DARK MODE. Every screen reads colours from here.
+//
+//   preference  'system' (follow the phone), 'light' or 'dark'. Chosen on
+//               My Profile and saved on the phone (expo-secure-store).
+//   colors      the palette for the current mode (theme/colors.ts)
+//   isReady     false until the saved choice is read; _layout.tsx waits for it,
+//               so the app never flashes the wrong mode.
+//
+// useThemedStyles(createStyles) builds a screen's styles from the current
+// colours and rebuilds them only when the mode changes. Every screen uses it:
+// "const styles = useThemedStyles(createStyles)".
+
 import {
     createContext,
     useCallback,

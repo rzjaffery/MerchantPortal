@@ -1,4 +1,10 @@
 // src/services/qrLog/qrLogService.ts
+//
+// MERCHANT PAYMENT HISTORY requests (used by app/qr-payment-log.tsx).
+// "getqrpaymentloglist" with a date range and page fields; without them the
+// server answers 46 ("Oops something went wrong"). Dates in the answer arrive
+// as milliseconds and are converted to Date objects here.
+
 import { API_ENCRYPT_KEY } from '@/constants/api';
 import { postToMerchantApi } from '@/services/api/apiClient';
 

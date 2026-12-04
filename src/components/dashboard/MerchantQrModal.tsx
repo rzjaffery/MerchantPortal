@@ -1,4 +1,13 @@
 // src/components/dashboard/MerchantQrModal.tsx
+//
+// STATIC QR POPUP. Opened by the middle "Static QR" button of the bottom bar.
+//
+// Shows the merchant's permanent QR code (its value is the user's userid,
+// passed in by BottomNavBar) so a customer can scan and pay any amount.
+// Under the QR: location, merchant ID and merchant code (from getMerchantProfile),
+// each with a copy button, and a Share button. The mobile number is hidden
+// because this popup is often shown to customers.
+
 import { useEffect, useState } from 'react';
 
 import {

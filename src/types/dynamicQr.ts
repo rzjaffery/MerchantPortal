@@ -1,4 +1,8 @@
 // src/types/dynamicQr.ts
+//
+// DYNAMIC QR TYPES: currencies (USD / CDF), a terminal for the picker, and the
+// server's answers for the terminal list and the generated QR.
+
 import type { ApiResponse } from '@/services/api/apiClient';
 
 export type QrCurrency = 'USD' | 'CDF';

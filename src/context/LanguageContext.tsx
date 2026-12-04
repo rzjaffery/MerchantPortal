@@ -1,4 +1,13 @@
 // src/context/LanguageContext.tsx
+//
+// ENGLISH / FRENCH. Every screen reads texts with useLanguage().t('key').
+//
+//   language        'en' or 'fr'
+//   toggleLanguage  switches between them (the switch in the top bar and on Login)
+//   t(key)          the text for a key, from src/i18n/translations.ts
+//
+// The choice is not saved yet: the app starts in English every time.
+
 import {
     createContext,
     useCallback,

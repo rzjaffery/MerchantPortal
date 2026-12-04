@@ -1,4 +1,14 @@
 // src/app/update-pin.tsx
+//
+// RESET PIN, STEP 2 (route "/update-pin", opened by /reset-pin with ?mobile=...).
+//
+// The user types the OTP, the new PIN and the PIN again.
+// resetPin() (services/credentials/credentialsService.ts) encrypts the PIN like
+// the website (utils/pinBlock.ts) and sends it:
+//   - real OTP:  "confirmotp" checks the OTP and changes the PIN in one call
+//   - dummy OTP: the code is checked on the phone, then "changepin"
+// On success a dialog is shown and "Done" returns to /profile.
+
 import { useState } from 'react';
 
 import {

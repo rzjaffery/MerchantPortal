@@ -1,4 +1,9 @@
 // src/services/auth/demoAuthService.ts
+//
+// DEMO LOGIN for development without the server (USE_DEMO_API = true in
+// constants/api.ts). Accepts only DEMO_CREDENTIALS and returns a fake session.
+// Never used when USE_DEMO_API is false.
+
 import type {
     AuthSession,
     LoginCredentials,

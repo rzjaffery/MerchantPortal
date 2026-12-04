@@ -1,5 +1,14 @@
 // src/components/terminals/TerminalFormModal.tsx
-// The Add Terminal / Edit Terminal popup (the website's side panel, as a sheet).
+//
+// ADD / EDIT TERMINAL POPUP, used by app/terminals.tsx (the website's
+// "Add Terminal" side panel, as a sheet).
+//
+//   - Add:  Terminal ID + Description. The ID is checked on the phone first:
+//           required, allowed characters only, not already in the list.
+//   - Edit: the Terminal ID is locked; only the description can change.
+// The popup only collects the values; the screen calls the server and passes
+// any server error back in "serverError".
+
 import { useEffect, useState } from 'react';
 
 import {

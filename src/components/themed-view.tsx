@@ -1,3 +1,9 @@
+// src/components/themed-view.tsx
+//
+// NOT USED ANYWHERE in the app. Left over from the Expo starter template
+// (create-expo-app). Nothing imports it, so it can be deleted (see README.md,
+// "Unused files").
+
 import { View, type ViewProps } from 'react-native';
 
 import { ThemeColor } from '@/constants/theme';

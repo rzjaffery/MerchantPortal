@@ -1,4 +1,12 @@
 // src/components/common/DropdownField.tsx
+//
+// DROPDOWN FIELD (label + a field that opens a list to pick from).
+//
+// NOT USED ANYWHERE now. It was used by the old Merchant screen (branches /
+// shops / tills dropdowns), which was replaced by the tappable lists in
+// components/merchant/MerchantNodeView.tsx. Can be deleted, or reused for a
+// new screen.
+
 import { useState } from 'react';
 
 import {

@@ -1,3 +1,9 @@
+// src/components/ui/collapsible.tsx
+//
+// NOT USED ANYWHERE in the app. Left over from the Expo starter template
+// (create-expo-app). Nothing imports it, so it can be deleted (see README.md,
+// "Unused files").
+
 import { SymbolView } from 'expo-symbols';
 import { PropsWithChildren, useState } from 'react';
 import { Pressable, StyleSheet } from 'react-native';

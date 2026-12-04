@@ -1,4 +1,9 @@
 // src/components/dashboard/CurrencySummary.tsx
+//
+// DASHBOARD CHART CARD: one donut (CurrencyDonut.tsx) with a USD / CDF switch.
+// Swiping left or right on the donut also changes the currency.
+// Gets the figures from app/dashboard.tsx; it does not call the server.
+
 import { useMemo, useState } from 'react';
 
 import {

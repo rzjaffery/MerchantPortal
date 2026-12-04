@@ -1,4 +1,14 @@
 // src/services/auth/authService.ts
+//
+// LOGIN AND LOGOUT against the real server.
+//
+// signInWithApi: "login" with username, password and encryptkey. Builds the
+// app's session from the answer: token, userid, merchantId, name, email, picture.
+// The session token from here must be sent as "token" in later calls.
+// signOutWithApi: "logout", so the account isn't left logged in on the server
+// (only one login per account at a time).
+// Called by context/AuthContext.tsx, not by screens.
+
 import { API_ENCRYPT_KEY } from '@/constants/api';
 
 import {

@@ -1,4 +1,8 @@
 // src/types/dashboard.ts
+//
+// DASHBOARD TYPES: the periods the server accepts, the figures the Dashboard
+// shows, and the server's answer as it arrives.
+
 import type { ApiResponse } from '@/services/api/apiClient';
 
 // The time periods the server accepts (confirmed so far).

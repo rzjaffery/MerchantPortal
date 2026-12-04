@@ -1,4 +1,9 @@
 // src/components/common/ProfileAvatar.tsx
+//
+// ROUND PROFILE PICTURE in a framed circle, or a person icon when there is no
+// picture. The picture comes from the login answer, kept in AuthContext.
+// Used in the top bar (small) and on My Profile (large).
+
 import { StyleSheet, View } from 'react-native';
 import { Image } from 'expo-image';
 import { SymbolView } from 'expo-symbols';

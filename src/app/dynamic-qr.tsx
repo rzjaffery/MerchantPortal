@@ -1,4 +1,22 @@
 // src/app/dynamic-qr.tsx
+//
+// DYNAMIC QR SCREEN (route "/dynamic-qr"). Creates a one-time QR code for one
+// payment, with a fixed amount. The customer scans it with the IllicoCash app.
+//
+// The form:
+//   - Terminal ID: picked from a list loaded from the server ("getterminallist").
+//   - Merchant name and address: read-only, from the merchant's profile.
+//   - Customer mobile, invoice ID, amount (up to the maximum below) and currency
+//     (USD / CDF). Each wrong field shows a message under it.
+//   - Payment date/time: filled in automatically at the moment of the request.
+//
+// Tapping Generate calls "generatedynamicqr"; the answer (text starting with
+// "DQR") is drawn as a QR code on screen with the amount. "New QR" clears the
+// payment fields and keeps the terminal list.
+//
+// Server: services/dynamicQr/dynamicQrService.ts, services/profile/profileService.ts
+// Header: burger icon opens the drawer menu; avatar opens /profile.
+
 import { useCallback, useEffect, useState } from 'react';
 
 import {

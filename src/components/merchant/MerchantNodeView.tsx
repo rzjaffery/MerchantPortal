@@ -1,8 +1,24 @@
 // src/components/merchant/MerchantNodeView.tsx
 //
-// One merchant, branch, shop or till: name, status, balances, details, and the
-// branches / shops / tills directly under it. Tapping one of those opens the
-// same view for it (src/app/sub-merchant/[id].tsx), one level down.
+// ONE LEVEL OF THE MERCHANT HIERARCHY, shared by app/merchant.tsx (the user's
+// own level) and app/sub-merchant/[id].tsx (any level under it).
+//
+// Shows, top to bottom:
+//   - Name, type (Merchant / Branch / Shop / Till) and status (Enabled / Disabled)
+//   - USD and CDF wallet balances (not for tills), from getMerchantProfile(id)
+//   - Details: type, parent (branches and shops only), business name, ID,
+//     email, mobile number, address
+//   - The branches, shops and tills directly under it, grouped. Tapping one
+//     opens /sub-merchant/<its id>, the same view one level down.
+// Pull down to refresh (reloads the tree and the balances).
+//
+// Where the data comes from:
+//   - The tree (who is under whom, names, statuses) from MerchantTreeContext,
+//     loaded once by services/merchants/merchantTreeService.ts.
+//   - Balances / email per level from getMerchantProfile.
+//   - The parent's name from the tree; if it isn't there, from the parent's profile.
+// An ID that is not in the user's own tree shows "not available".
+
 import { useCallback, useEffect, useState } from 'react';
 
 import {

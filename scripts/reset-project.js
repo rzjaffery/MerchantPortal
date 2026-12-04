@@ -1,5 +1,11 @@
 #!/usr/bin/env node
 
+// WARNING: DO NOT RUN THIS on the Merchant Portal project.
+// It is the Expo starter template's "npm run reset-project" script: it moves or
+// deletes the whole src/ folder (all the app's screens and code) to start a
+// blank project. Not used by the app; it can be deleted together with the
+// "reset-project" line in package.json (see README.md, "Unused files").
+
 /**
  * This script is used to reset the project to a blank state.
  * It deletes or moves the /src and /scripts directories to /example based on user input and creates a new /src/app directory with an index.tsx and _layout.tsx file.

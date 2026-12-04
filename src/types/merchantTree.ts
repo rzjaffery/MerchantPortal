@@ -1,7 +1,8 @@
 // src/types/merchantTree.ts
 //
-// The merchant hierarchy: Merchant (1) -> Branch (2) -> Shop (3) -> Till (4).
-// Each level can also have tills directly under it.
+// MERCHANT HIERARCHY TYPES: Merchant (1) -> Branch (2) -> Shop (3) -> Till (4).
+// A merchant, branch and shop can each also have their own tills.
+// Built by services/merchants/merchantTreeService.ts, kept in MerchantTreeContext.
 
 // One merchant, branch, shop or till in the tree.
 export interface MerchantNode {

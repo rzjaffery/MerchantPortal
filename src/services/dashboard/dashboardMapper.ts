@@ -1,4 +1,9 @@
 // src/services/dashboard/dashboardMapper.ts
+//
+// Turns the server's dashboard answer into the numbers the Dashboard shows.
+// Amounts arrive in cents (1085444 = 10,854.44) and are divided by 100;
+// missing values become 0.
+
 import type {
     DashboardApiResponse,
     DashboardSummary,

@@ -1,4 +1,22 @@
 // src/components/common/AppDrawer.tsx
+//
+// BURGER MENU (the drawer that slides in from the left).
+//
+// Opened and closed through DrawerContext (useDrawer().openDrawer); this file
+// only draws it. Shows the logo, the menu, and at the bottom the merchant ID and
+// username of the logged-in user.
+//
+// The menu is the "menuItems" list below. Items with a "route" open that screen;
+// items without one show "Soon" and can't be tapped. Many website menu items are
+// commented out because they are not built for mobile yet.
+// To add a screen to the menu: create it in src/app/, register it in
+// _layout.tsx, then add an entry here with its route.
+//
+// Navigation rules (the same as BottomNavBar), so Back always leads to Home:
+//   - Home:             close every screen above the dashboard.
+//   - From the dashboard: open the screen on top of it.
+//   - From another menu screen: replace it, so Home stays underneath.
+
 import { useEffect, useState } from 'react';
 
 import {

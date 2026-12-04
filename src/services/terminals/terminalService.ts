@@ -1,10 +1,14 @@
 // src/services/terminals/terminalService.ts
 //
-// Terminal ID Management (Postman: 4.1 addterminal, 4.2 updateterminal, 4.3 getterminallist).
+// TERMINAL ID MANAGEMENT (used by app/terminals.tsx).
+// Postman: 4.1 addterminal, 4.2 updateterminal, 4.3 getterminallist.
 // Same base URL and helper as Transactions. Key names must be exactly these, all lowercase.
 //
 // There is NO delete endpoint: "removing" a terminal = disabling it (enableflag "0"),
 // which is also what the website's "Disable" button does.
+// updateterminal always sends both the description and the enable flag, so
+// changing one never blanks the other.
+
 import { API_ENCRYPT_KEY } from '@/constants/api';
 import { ApiError, postToMerchantApi, type ApiResponse } from '@/services/api/apiClient';
 

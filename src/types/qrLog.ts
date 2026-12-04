@@ -1,4 +1,8 @@
 // src/types/qrLog.ts
+//
+// MERCHANT PAYMENT HISTORY TYPES: one "getqrpaymentloglist" row as the server
+// sends it, and the QrLogEntry shape the screen uses.
+
 import type { ApiResponse } from '@/services/api/apiClient';
 
 // One entry exactly as the server sends it.

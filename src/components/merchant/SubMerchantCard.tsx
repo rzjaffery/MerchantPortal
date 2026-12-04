@@ -1,4 +1,10 @@
 // src/components/merchant/SubMerchantCard.tsx
+//
+// CARD with every detail of one branch, shop or till.
+//
+// NOT USED ANYWHERE now. It belonged to the old Merchant screen (dropdowns),
+// replaced by components/merchant/MerchantNodeView.tsx. Can be deleted.
+
 import { StyleSheet, Text, View } from 'react-native';
 
 import AppCard from '@/components/common/AppCard';

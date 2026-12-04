@@ -1,4 +1,17 @@
 // src/services/credentials/credentialsService.ts
+//
+// RESET PIN AND RESET PASSWORD requests (screens: reset-pin, update-pin,
+// reset-password, update-password).
+//
+//   sendPinOtp       step 1 of Reset PIN: "createotp" texts an OTP to the mobile
+//   resetPin         step 2: the new PIN is encrypted (utils/pinBlock.ts), then
+//                    "confirmotp" (checks the OTP and changes the PIN), or with the
+//                    dummy OTP: checked on the phone, then "changepin"
+//   sendPasswordOtp  step 1 of Reset Password: always a dummy (no server OTP yet)
+//   changePassword   step 2: "changepassword". The server then ends every session.
+//
+// USE_DUMMY_OTP / DUMMY_OTP in constants/api.ts switch the dummy OTP on and off.
+
 import {
     API_ENCRYPT_KEY,
     DUMMY_OTP,

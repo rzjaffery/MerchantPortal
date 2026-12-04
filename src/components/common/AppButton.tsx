@@ -1,4 +1,12 @@
 // src/components/common/AppButton.tsx
+//
+// THE APP'S BUTTON. A React Native Paper Button with the app's look.
+//
+// Variants: primary (yellow, filled, the default), secondary (soft fill) and
+// outline (border only). With loading = true it shows a spinner and ignores taps,
+// so a request is never sent twice.
+// Usage: <AppButton title={t('save')} onPress={save} loading={isSaving} />
+
 import { StyleSheet } from 'react-native';
 import { Button } from 'react-native-paper';
 

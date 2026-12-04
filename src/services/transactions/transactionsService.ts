@@ -1,4 +1,10 @@
 // src/services/transactions/transactionsService.ts
+//
+// TRANSACTIONS requests (used by app/transactions.tsx).
+// "searchtransactionlist": date range, status filter ("00" approved, "D" declined,
+// left out for all), page number and page size. Amounts arrive in cents and are
+// divided by 100; each row is converted into a Transaction.
+
 import { API_ENCRYPT_KEY } from '@/constants/api';
 import { postToMerchantApi } from '@/services/api/apiClient';
 import { parseServerDateTime, toServerDateTime } from '@/utils/dateTime';

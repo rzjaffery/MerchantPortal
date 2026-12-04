@@ -1,4 +1,8 @@
 // src/types/subMerchant.ts
+//
+// OLD branch / shop / till types for subMerchantService.ts.
+// NOT USED by any screen now (replaced by types/merchantTree.ts). Can be deleted.
+
 import type { ApiResponse } from '@/services/api/apiClient';
 
 // One branch, shop or till exactly as the server sends it.

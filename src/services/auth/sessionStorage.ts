@@ -1,3 +1,11 @@
+// src/services/auth/sessionStorage.ts
+//
+// SAVES THE LOGIN SESSION ON THE PHONE, encrypted (expo-secure-store), so the
+// user stays logged in when the app is closed and opened again.
+//
+// saveSession / getSession / clearSession are used by context/AuthContext.tsx.
+// getSession checks the saved data still has the expected shape; if not, it is
+// deleted and the user simply logs in again.
 
 import * as SecureStore from 'expo-secure-store';
 

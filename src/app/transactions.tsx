@@ -1,4 +1,22 @@
 // src/app/transactions.tsx
+//
+// TRANSACTIONS SCREEN (route "/transactions"). Same data as the website's
+// "illicocash Reporting" page.
+//
+//   - Filters (sent to the server): period chips (Today, Yesterday, Last 7 days,
+//     Last 30 days, or Custom dates from a calendar popup) and status
+//     (All, Successful, Failed).
+//   - The list shows one page (PAGE_SIZE rows) with Previous / Next buttons.
+//   - Tapping a row opens a details sheet with every field the server sent.
+//   - Pull down to refresh.
+//
+// Server: getTransactions() -> "searchtransactionlist"
+//         (services/transactions/transactionsService.ts).
+//         Codes in NO_RECORD_CODES mean "nothing found", not an error.
+//         If the user taps filters quickly, late answers for old filters are
+//         ignored (latestRequest counter).
+// Header: burger icon opens the drawer menu; avatar opens /profile.
+
 import { useCallback, useEffect, useRef, useState } from 'react';
 
 import {

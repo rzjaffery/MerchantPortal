@@ -1,4 +1,25 @@
 // src/app/_layout.tsx
+//
+// ROOT LAYOUT: the first file Expo Router runs. It wraps every screen.
+//
+// What it does, in order:
+//   1. Loads the Montserrat fonts and keeps the splash screen up until they are ready.
+//   2. Wraps the app in the "providers" (shared state every screen can read):
+//        ThemeProvider        light / dark colours        (context/ThemeContext.tsx)
+//        LanguageProvider     English / French texts      (context/LanguageContext.tsx)
+//        AuthProvider         who is logged in            (context/AuthContext.tsx)
+//        MerchantTreeProvider branches / shops / tills    (context/MerchantTreeContext.tsx)
+//        DrawerProvider       the burger menu             (context/DrawerContext.tsx)
+//        PaperProvider        React Native Paper theme    (theme/paperTheme.ts)
+//      The order matters: a provider can only use the ones outside it.
+//   3. Declares every screen in a Stack (screens slide on top of each other).
+//      Stack.Protected decides who may open a screen:
+//        - "login" only when logged OUT (logged-in users are sent to /dashboard)
+//        - every other screen only when logged IN (others are sent to /login)
+//      A new screen file in src/app/ must also be added here.
+//   4. Shows the bottom bar (components/common/BottomNavBar.tsx) only for
+//      logged-in users, and only on the screens listed in BOTTOM_BAR_ROUTES.
+
 import { useEffect, useMemo, type PropsWithChildren } from 'react';
 
 import {

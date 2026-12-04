@@ -1,3 +1,7 @@
+// src/components/common/AppCard.tsx
+//
+// CARD: a rounded box with the surface colour, used to group content on every
+// screen. Pass extra styles through "style".
 
 import type { ReactNode } from 'react';
 

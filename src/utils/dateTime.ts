@@ -1,5 +1,10 @@
 // src/utils/dateTime.ts
-// Every date and time format used in the app, in one place.
+//
+// EVERY DATE AND TIME FORMAT used in the app, in one place.
+//
+//   server format  20261120105130 (yyyyMMddHHmmss): toServerDateTime / parseServerDateTime
+//   readable       2026-11-20 10:51:30:              formatDateTime / formatServerDateTime
+//   periodRange    start and end of Today / Yesterday / Last 7 days / Last 30 days
 
 // Adds a leading zero: 7 becomes "07".
 function pad(value: number): string {

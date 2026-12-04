@@ -1,3 +1,22 @@
+// src/context/AuthContext.tsx
+//
+// WHO IS LOGGED IN. Every screen reads it with useAuth().
+//
+// Gives: user (username, userid, merchantId...), accessToken (the session token),
+// picture, loginTime, isAuthenticated, isLoading, sessionExpired, and
+// signIn / signOut / updateUser.
+//
+//   - App start: the saved session is read back from the phone
+//     (services/auth/sessionStorage.ts). isLoading is true until then, and
+//     _layout.tsx waits for it.
+//   - signIn: logs in (services/auth/authService.ts, or the demo login when
+//     USE_DEMO_API is true), reads the name / email from the profile, saves
+//     the session on the phone.
+//   - signOut: tells the server ("logout"), then always clears the phone.
+//   - Session expired: apiClient.ts calls the handler registered here when the
+//     server answers 1006 (for example after a login somewhere else). The session
+//     is cleared, sessionExpired becomes true, and the protected routes in
+//     _layout.tsx send the user to Login, which explains why.
 
 import {
     createContext,

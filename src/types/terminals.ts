@@ -1,4 +1,7 @@
 // src/types/terminals.ts
+//
+// TERMINAL TYPES (Terminal ID Configuration screen), the form limits and the
+// date formatter for terminal creation dates.
 
 // One terminal as the app uses it.
 export interface Terminal {

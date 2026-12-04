@@ -1,4 +1,10 @@
 // src/context/DrawerContext.tsx
+//
+// THE BURGER MENU'S OPEN / CLOSED STATE, for the whole app.
+// Screens call useDrawer().openDrawer() (usually from the top bar's menu icon).
+// This provider draws the one drawer (components/common/AppDrawer.tsx) above
+// every screen.
+
 import {
     createContext,
     useCallback,

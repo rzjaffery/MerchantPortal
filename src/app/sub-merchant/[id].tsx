@@ -1,8 +1,16 @@
 // src/app/sub-merchant/[id].tsx
 //
-// A branch, shop or till under the logged-in user, opened from the Merchant
-// screen (or from another level). Same layout as the Merchant screen, with a
-// back arrow. IDs outside the user's own tree show "not available".
+// SUB-MERCHANT SCREEN (route "/sub-merchant/<id>", e.g. /sub-merchant/brnch0000000000000781).
+//
+// A branch, shop or till under the logged-in user, opened by tapping it on the
+// Merchant screen or on another level. "[id]" in the file name means the ID is
+// part of the address; useLocalSearchParams() reads it.
+//
+// Same layout as the Merchant screen (components/merchant/MerchantNodeView.tsx),
+// with a back arrow and the type ("Branch", "Shop", "Till / Terminal") as the title.
+// An ID that is not in the user's own tree shows "not available", so typing a
+// parent's ID can't show its data.
+
 import { StyleSheet, View } from 'react-native';
 
 import { useLocalSearchParams, useRouter } from 'expo-router';

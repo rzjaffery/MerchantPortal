@@ -1,4 +1,18 @@
 // src/components/common/BottomNavBar.tsx
+//
+// BOTTOM BAR (5 shortcuts) shown on the main screens.
+//
+// Tabs, left to right (the TABS list below):
+//   Home (/dashboard), Transactions (/transactions),
+//   Static QR (opens the merchant's QR popup, components/dashboard/MerchantQrModal.tsx),
+//   Payments (/qr-payment-log), Dynamic QR (/dynamic-qr).
+// The middle one is drawn raised.
+//
+// _layout.tsx shows the bar only for logged-in users and only on the routes in
+// BOTTOM_BAR_ROUTES (built from TABS). It hides itself while the keyboard is open.
+// Navigation follows the same rules as the drawer (see AppDrawer.tsx).
+// The "Easy settings" block below changes the look without touching the logic.
+
 import { useEffect, useRef, useState } from 'react';
 
 import { Animated, Keyboard, Pressable, StyleSheet, Text, View } from 'react-native';

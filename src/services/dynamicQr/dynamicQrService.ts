@@ -1,4 +1,16 @@
 // src/services/dynamicQr/dynamicQrService.ts
+//
+// DYNAMIC QR requests (used by app/dynamic-qr.tsx).
+//
+//   getTerminalList    "getterminallist": the terminals for the Terminal ID picker.
+//                      The field holding the list isn't confirmed, so the likely
+//                      names are tried (TERMINAL_LIST_FIELDS).
+//   generateDynamicQr  "generatedynamicqr": sends the payment (terminal, invoice,
+//                      amount as text with 2 decimals, currency, date/time) and
+//                      returns the encrypted QR text (starts with "DQR").
+// The settings at the top are guesses from Postman, to confirm against the
+// website's own request; change them there only.
+
 import { API_ENCRYPT_KEY } from '@/constants/api';
 import { ApiError, postToMerchantApi } from '@/services/api/apiClient';
 

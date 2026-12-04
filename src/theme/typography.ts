@@ -1,3 +1,8 @@
+// src/theme/typography.ts
+//
+// FONTS: the Montserrat family names (loaded in _layout.tsx) and the text sizes.
+// Screens use fontFamilies.regular / medium / semiBold / bold.
+
 export const fontFamilies = {
     regular: 'Montserrat_400Regular',
     medium: 'Montserrat_500Medium',

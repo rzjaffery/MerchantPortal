@@ -1,4 +1,10 @@
 // src/components/common/AppInput.tsx
+//
+// THE APP'S TEXT FIELD. A React Native Paper TextInput with a label, the
+// app's colours, and a red message under it when "error" has text.
+// Password fields (secureTextEntry) get an eye icon to show / hide the text.
+// Usage: <AppInput label={t('username')} value={u} onChangeText={setU} error={uError} />
+
 import { useState } from 'react';
 
 import {

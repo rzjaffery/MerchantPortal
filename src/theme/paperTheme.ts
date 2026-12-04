@@ -1,4 +1,8 @@
 // src/theme/paperTheme.ts
+//
+// Gives React Native Paper (buttons, inputs, dialogs, menus) the app's colours
+// and the Montserrat font, in light or dark mode. Used once, in _layout.tsx.
+
 import {
     MD3DarkTheme,
     MD3LightTheme,

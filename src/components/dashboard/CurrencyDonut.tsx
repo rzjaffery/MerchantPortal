@@ -1,4 +1,9 @@
 // src/components/dashboard/CurrencyDonut.tsx
+//
+// DONUT CHART of successful against failed amounts for ONE currency, drawn
+// with react-native-svg, with the total in the middle and a legend under it.
+// Used by CurrencySummary.tsx.
+
 import { StyleSheet, Text, View } from 'react-native';
 import Svg, { Circle, G } from 'react-native-svg';
 

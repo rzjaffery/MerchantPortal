@@ -1,4 +1,9 @@
 // src/services/profile/profileMapper.ts
+//
+// Turns the server's profile answer into the MerchantProfile the screens use.
+// Empty values become '', balances in cents are divided by 100,
+// the name falls back from "first last" to merchant name to "Merchant".
+
 import type {
     MerchantProfile,
     MerchantProfileApiResponse,

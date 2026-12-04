@@ -1,4 +1,8 @@
 // src/utils/merchantType.ts
+//
+// MERCHANT TYPE CODES to names: "1" Merchant, "2" Branch, "3" Shop, "4" Till.
+// The server sends the number; screens show the translated name.
+
 import type { TranslationKey } from '@/i18n/translations';
 
 // The server sends the merchant type as a number in text form.

@@ -1,4 +1,20 @@
 // src/app/login.tsx
+//
+// LOGIN SCREEN (route "/login").
+//
+// The merchant types a username and password and taps Sign In.
+//   - Empty fields show a message under the field; nothing is sent.
+//   - signIn() from AuthContext calls the server ("login"), saves the session
+//     on the phone, then the screen goes to /dashboard with router.replace,
+//     so Back can't return to Login.
+//   - A server error is shown under the form. If the user was sent here because
+//     the session expired (code 1006, or a login somewhere else), a
+//     "session expired" message is shown instead.
+//   - The English / Francais switch at the top changes the app's language.
+//
+// Only one login per account at a time: logging in here ends any other session
+// (another phone, the website, Postman).
+
 import { useState } from 'react';
 
 import {

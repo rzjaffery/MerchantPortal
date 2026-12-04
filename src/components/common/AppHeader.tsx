@@ -1,4 +1,15 @@
 // src/components/common/AppHeader.tsx
+//
+// TOP BAR used by every logged-in screen (_layout.tsx hides the default header).
+//
+//   - Left icon: "menu" opens the drawer (pass openDrawer from useDrawer()),
+//     or "back" goes back (pass router.back).
+//   - Title in the middle.
+//   - Right: the English / Francais switch (LanguageContext), and, when
+//     onProfilePress is given, the user's round picture (ProfileAvatar),
+//     usually opening /profile.
+// It also adds space for the phone's status bar (clock, battery) at the top.
+
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { StatusBar } from 'expo-status-bar';

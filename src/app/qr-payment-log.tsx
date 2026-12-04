@@ -1,4 +1,19 @@
 // src/app/qr-payment-log.tsx
+//
+// MERCHANT PAYMENT HISTORY SCREEN (route "/qr-payment-log"). The QR payment
+// requests the merchant created (Dynamic QR and payment by mobile number) and
+// their status. "Payments" in the bottom bar opens it.
+//
+//   - Period chips are sent to the server (a date range is required).
+//   - Invoice search, status and type filters work on the phone, on the rows
+//     already loaded.
+//   - The server sends pages of PAGE_SIZE rows: page 1 replaces the list,
+//     "Load more" adds the next page.
+//   - Tapping a row opens a details sheet; a QR row can show its QR code again.
+//
+// Server: getQrPaymentLog() -> "getqrpaymentloglist" (services/qrLog/qrLogService.ts)
+// Header: burger icon opens the drawer menu; avatar opens /profile.
+
 import { useCallback, useEffect, useState } from 'react';
 
 import {

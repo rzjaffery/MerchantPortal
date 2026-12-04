@@ -1,3 +1,7 @@
+// src/hooks/use-color-scheme.web.ts
+//
+// NOT USED by the app (web version of use-color-scheme.ts, from the Expo template).
+
 import { useEffect, useState } from 'react';
 import { useColorScheme as useRNColorScheme } from 'react-native';
 

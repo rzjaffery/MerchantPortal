@@ -1,4 +1,17 @@
 // src/app/dashboard.tsx
+//
+// DASHBOARD / HOME SCREEN (route "/dashboard"). First screen after login.
+//
+// Shows the merchant's successful and failed payment amounts for a period:
+//   - Period chips: Today, Yesterday, Last 7 days, Last 30 days, This year.
+//   - A donut chart with a USD / CDF switch (components/dashboard/CurrencySummary.tsx).
+//   - Two cards with the successful and failed totals.
+//
+// Server: getDashboardSummary() -> "getdashboardinformation"
+//         (services/dashboard/dashboardService.ts). Reloads when the period changes.
+// Header: burger icon opens the drawer menu; avatar opens /profile.
+// The bottom bar is shown on this screen.
+
 import {
     ActivityIndicator,
     Pressable,
